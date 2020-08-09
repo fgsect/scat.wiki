@@ -9,12 +9,14 @@ Following devices are tested by the authors and contributors:
 | LG G Flex 2 (LG-H955) | Snapdragon 810 MSM8994 | X10 | `-t qc` | No | |
 | Sierra Wireless EM7455 | - | X7 (MDM9635) | `-t qc` | - | |
 | Sony Xperia X (F5122) | Snapdragon 650 MSM8956 | X8 | `-t qc` | Yes | |
+| Xiaomi POCO F1 | Snapdragon 845 SDM845 | X20 | `-t qc` | Yes | |
+| Xiaomi Mi Mix 3 5G | Snapdragon 855 SM8150 | X50 | `-t qc` | Yes | [#28](https://github.com/fgsect/scat/issues/28) |
 | Samsung Galaxy S III LTE (SHW-M210K) | Exynos 4412 | CMC221S | `-t sec -m cmc221s` | No | |
 | Samsung Galaxy S4 LTE (GT-I9505) | Snapdragon APQ8064T | Qualcomm MDM9215 | `-t qc` | No
 | Samsung Galaxy S5 Mini (SM-G800F) | Exynos 3470 | Exynos Modem 303 | `-t sec -m e303` | No | |
 | Samsung Galaxy S6 (SM-G920F) | Exynos 7420 | Exynos Modem 333 | `-t sec -m e333` | No/Yes | |
 | Samsung Galaxy S6 Edge+ (SM-G928F) | Exynos 7420 | Exynos Modem 333 | `-t sec -m e333` | No/Yes | |
 | Samsung Galaxy S8 (SM-G950F) | Exynos 8895 | Exynos Modem 355 | `-t sec -m e333` | No/Yes | |
+| Samsung Galaxy S9 (SM-G960F) | Exynos 9810 | Exynos Modem 359 | `-t sec -m e333` |  | [#13](https://github.com/fgsect/scat/issues/13), [#35](https://github.com/fgsect/scat/issues/35) |
 
-Note that we did not listed every Qualcomm-based devices here.
-
+Note that we did not listed every Qualcomm-based devices here. 5G signaling is not supported yet.
