@@ -5,8 +5,12 @@ Following devices are tested by the authors and contributors:
 | Nokia 8110 4G (TA-1048) | Snapdragon 205 MSM8905 | X5 | `-t qc` | Yes | |
 | Google Nexus 5 (LG-D821) | Snapdragon 800 MSM8974 | MDM9x25 | `-t qc` | Yes | |
 | Google Nexus 5X (LG-H791) | Snapdragon 808 MSM8992 | X10 | `-t qc` | Yes | |
-| Google Pixel 2 (G011A) | Snapdragon 835 MSM8998 | X16 | `-t qc` | Yes | Modification of system partition is also required|
+| Google Pixel 2 (G011A) | Snapdragon 835 MSM8998 | X16 | `-t qc` | Yes | Modification of system partition is also required |
 | LG G Flex 2 (LG-H955) | Snapdragon 810 MSM8994 | X10 | `-t qc` | No | |
+| Quectel BG96 | - | MDM9206 | `-t qc` | - | Also supports NB-IoT signaling |
+| Quectel BG95 | - | MDM9205 | `-t qc` | - | |
+| Quectel EC21/EC25 | - | MDM9207 | `-t qc` | - | |
+| Quectel RM500Q | - | X55 | `-t qc` | - | 5G signaling not displayed in Wireshark, support planned |
 | Sierra Wireless EM7455 | - | X7 (MDM9635) | `-t qc` | - | |
 | Sony Xperia X (F5122) | Snapdragon 650 MSM8956 | X8 | `-t qc` | Yes | |
 | Xiaomi POCO F1 | Snapdragon 845 SDM845 | X20 | `-t qc` | Yes | |
