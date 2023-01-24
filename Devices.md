@@ -15,12 +15,17 @@ Following devices are tested by the authors and contributors:
 | Sony Xperia X (F5122) | Snapdragon 650 MSM8956 | X8 | `-t qc` | Yes | |
 | Xiaomi POCO F1 | Snapdragon 845 SDM845 | X20 | `-t qc` | Yes | |
 | Xiaomi Mi Mix 3 5G | Snapdragon 855 SM8150 | X50 | `-t qc` | Yes | [#28](https://github.com/fgsect/scat/issues/28) |
+| Xiaomi Mi 10T 5G | Snapdragon 865 SM8250 | X55 | `-t qc` | Yes | |
 | Samsung Galaxy S III LTE (SHW-M210K) | Exynos 4412 | CMC221S | `-t sec -m cmc221s` | No | |
 | Samsung Galaxy S4 LTE (GT-I9505) | Snapdragon APQ8064T | Qualcomm MDM9215 | `-t qc` | No
 | Samsung Galaxy S5 Mini (SM-G800F) | Exynos 3470 | Exynos Modem 303 | `-t sec -m e303` | No | |
-| Samsung Galaxy S6 (SM-G920F) | Exynos 7420 | Exynos Modem 333 | `-t sec -m e333` | No/Yes | |
-| Samsung Galaxy S6 Edge+ (SM-G928F) | Exynos 7420 | Exynos Modem 333 | `-t sec -m e333` | No/Yes | |
-| Samsung Galaxy S8 (SM-G950F) | Exynos 8895 | Exynos Modem 355 | `-t sec -m e333` | No/Yes | |
+| Samsung Galaxy S6 (SM-G920F) | Exynos 7420 | Exynos Modem 333 | `-t sec -m e333` | No | |
+| Samsung Galaxy S6 Edge+ (SM-G928F) | Exynos 7420 | Exynos Modem 333 | `-t sec -m e333` | No | |
+| Samsung Galaxy S8 (SM-G950F) | Exynos 8895 | Exynos Modem 355 | `-t sec -m e333` | No | |
 | Samsung Galaxy S9 (SM-G960F) | Exynos 9810 | Exynos Modem 359 | `-t sec -m e333` |  | [#13](https://github.com/fgsect/scat/issues/13), [#35](https://github.com/fgsect/scat/issues/35) |
+| Pixel 6 | Google GS101 | Exynos Modem 5123 | `-t sec -m e5123` | Yes | No direct USB access yet |
+| Samsung Galaxy S21 (SM-G991N) | Exynos 2100 | Exynos Modem 5123 | `-t sec -m e5123` | No | |
 
-Note that we did not listed every Qualcomm-based devices here. 5G signaling is not supported yet.
+For Samsung devices, try changing `--start-magic`.
+
+Note that we did not listed every Qualcomm-based devices here. 5G signaling is not supported yet, the precondition is inclusion of NR RRC and 5GS NAS in GSMTAP. [See related discussion from 2017](https://lists.osmocom.org/pipermail/openbsc/2017-November/011493.html), which the author didn't continued yet.
