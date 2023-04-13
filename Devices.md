@@ -23,9 +23,13 @@ Following devices are tested by the authors and contributors:
 | Samsung Galaxy S6 Edge+ (SM-G928F) | Exynos 7420 | Exynos Modem 333 | `-t sec -m e333` | No | |
 | Samsung Galaxy S8 (SM-G950F) | Exynos 8895 | Exynos Modem 355 | `-t sec -m e333` | No | |
 | Samsung Galaxy S9 (SM-G960F) | Exynos 9810 | Exynos Modem 359 | `-t sec -m e333` |  | [#13](https://github.com/fgsect/scat/issues/13), [#35](https://github.com/fgsect/scat/issues/35) |
-| Pixel 6 | Google GS101 | Exynos Modem 5123 | `-t sec -m e5123` | Yes | No direct USB access yet |
+| Pixel 6 | Google GS101 | Exynos Modem 5123 | `-t sec -m e5123` | Yes |  |
 | Samsung Galaxy S21 (SM-G991N) | Exynos 2100 | Exynos Modem 5123 | `-t sec -m e5123` | No | |
+| Pixel 7 | Google GS201 | Exynos Modem 5300 | `-t sec -m e5300` | Yes |  |
+| Samsung Galaxy S22 (SM-S901B) | Exynos 2200 | Exynos Modem 5300 | `-t sec -m e5300` | No | |
 
-For Samsung devices, try changing `--start-magic`.
+For Tensor-based Pixel devices, see [this article](https://forum.xda-developers.com/t/pixel-6a-diag-dm-port.4491121/#post-87680799) for accessing DM interface through USB.
 
-Note that we did not listed every Qualcomm-based devices here. 5G signaling is not supported yet, the precondition is inclusion of NR RRC and 5GS NAS in GSMTAP. [See related discussion from 2017](https://lists.osmocom.org/pipermail/openbsc/2017-November/011493.html), which the author didn't continued yet.
+For Samsung devices, try changing `--start-magic`. Available values are not disclosed due to avoiding whack-a-mole problem. You can use SilentLog instead.
+
+Note that we did not listed every Qualcomm-based devices here. While 5G signaling support is technically possible, but I do not want to write a custom dissector for wrapping 5G RRC/NAS to avoid duplicated work. **The precondition is inclusion of NR RRC and 5GS NAS in GSMTAP**. [See related discussion from 2017](https://lists.osmocom.org/pipermail/openbsc/2017-November/011493.html), which the author didn't continued yet. 
