@@ -50,6 +50,11 @@ Following devices are tested by the authors and contributors:
 
 For Tensor-based Pixel devices, see [this article](https://forum.xda-developers.com/t/pixel-6a-diag-dm-port.4491121/#post-87680799) for accessing DM interface through USB.
 
-For Samsung devices, try changing `--start-magic`. Available values are not disclosed due to avoiding whack-a-mole problem. You can use SilentLog instead.
+For Samsung devices, try changing `--start-magic`. Available values are not disclosed due to avoiding whack-a-mole problem, see also [this](https://github.com/fgsect/scat/issues/27#issuecomment-1416233282). You can use SilentLog instead.
+
+If the IP traces are incomplete on Samsung devices, try changing this setting:
+1. Enter `*#9090#` in the dialer
+1. On the `DIAG CONTROL` menu, tap on `[2] DM TRACE ITEM SEL`
+1. You will see one or more `INTERFACE`. If either `TCP DUMP` or `IMS DUMP MODE` is disabled, tap then to turn on.
 
 Note that we did not listed every Qualcomm-based devices here. While 5G signaling support is technically possible, but I do not want to write a custom dissector for wrapping 5G RRC/NAS to avoid duplicated work. **The precondition is inclusion of NR RRC and 5GS NAS in GSMTAP**. [See related discussion from 2017](https://lists.osmocom.org/pipermail/openbsc/2017-November/011493.html), which the author didn't continued yet. 
