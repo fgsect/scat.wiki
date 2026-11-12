@@ -1,21 +1,26 @@
 ## Device Setup
 * Samsung: Enter `*#0808#` in dialer, select any USB mode entry containing `DM`.
-  * Korean models: Enter `3197123580` in dialer, password is either `996412`,
-    `776432`, `0821`.
-  * Certain version of firmwares after 2018 are blocking the access to the
-    hidden menu with the abovementioned code. Currently no solution is known
-    without rooting the phone (correction wanted).
+  * Korean models: Enter `3197123580` in dialer, password is either `996412`, `776432`, `0821`.
 * LG: Enter `277634#*#` in dialer (TODO: exact location of USB test menu)
-  * On some LG devices, diagnostic ports are not exposed in Linux even after
-    enabling the USB testing mode. This is due to multiple USB device
-    configuration used; udev rules changing the current USB configuration is
-    recommended in such devices.
-* Sony: Rooting required. Get a rooted adb shell and enter the command `setprop
-  persist.usb.eng 1`.
-* Nexus: Rooting required. Get a rooted adb shell and enter the command
-  `setprop sys.usb.config diag,adb`.
-  * Not working for Pixel devices!
+  * On some LG devices, diagnostic ports are not exposed in Linux even after enabling the USB testing mode. This is due to multiple USB device configuration used; udev rules changing the current USB configuration is recommended in such devices.
+* Sony: Rooting required. Get a rooted adb shell and enter the command `setprop persist.usb.eng 1`.
+* Nexus: Rooting required. Get a rooted adb shell and enter the command `setprop sys.usb.config diag,adb`.
+* Pixel 1-5: Rooting required. Use generic method to enable DIAG on Qualcomm-based devices.
+* Pixel 6-10: Rooting required. See below.
+* Pixel 11: Not supported yet.
 * Sailfish OS: (TODO: how to modify usb-moded settings)
+
+### Exynos Modem Specific Instructions
+For Tensor-based Pixel devices up to Pixel 10, see [this article](https://forum.xda-developers.com/t/pixel-6a-diag-dm-port.4491121/#post-87680799) for accessing DM interface through USB.
+
+For Samsung devices with Exynos modem, try changing `--start-magic`. Available values are not disclosed due to avoiding whack-a-mole problem, see also [this](https://github.com/fgsect/scat/issues/27#issuecomment-1416233282). You can use SilentLog instead.
+
+If the IP traces are incomplete on Samsung devices, try changing this setting:
+1. Enter `*#9090#` in the dialer
+1. On the `DIAG CONTROL` menu, tap on `[2] DM TRACE ITEM SEL`
+1. You will see one or more `INTERFACE`. If either `TCP DUMP` or `IMS DUMP MODE` is disabled, tap then to turn on.
+
+Starting from Galaxy S26, the SilentLog should be enabled at least once to get the DM port enabled. Calculate the OTP on this webpage: https://ss-otp.pages.dev/ (UI is in Chinese, just use translator. Everything is calculated within the browser.)
 
 ## Tested Devices
 Following devices are tested by the authors and contributors:
@@ -50,14 +55,5 @@ Following devices are tested by the authors and contributors:
 | Samsung Galaxy S9 (SM-G960F) | Exynos 9810 | Exynos Modem 359 | `-t sec` |  | [#13](https://github.com/fgsect/scat/issues/13), [#35](https://github.com/fgsect/scat/issues/35) |
 | Samsung Galaxy S21 (SM-G991N) | Exynos 2100 | Exynos Modem 5123 | `-t sec` | No | |
 | Samsung Galaxy S22 (SM-S901B) | Exynos 2200 | Exynos Modem 5300 | `-t sec` | No | |
-
-For Tensor-based Pixel devices, see [this article](https://forum.xda-developers.com/t/pixel-6a-diag-dm-port.4491121/#post-87680799) for accessing DM interface through USB.
-
-For Samsung devices, try changing `--start-magic`. Available values are not disclosed due to avoiding whack-a-mole problem, see also [this](https://github.com/fgsect/scat/issues/27#issuecomment-1416233282). You can use SilentLog instead.
-
-If the IP traces are incomplete on Samsung devices, try changing this setting:
-1. Enter `*#9090#` in the dialer
-1. On the `DIAG CONTROL` menu, tap on `[2] DM TRACE ITEM SEL`
-1. You will see one or more `INTERFACE`. If either `TCP DUMP` or `IMS DUMP MODE` is disabled, tap then to turn on.
 
 Note that we did not listed every Qualcomm and Exynos-based devices here.
