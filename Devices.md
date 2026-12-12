@@ -20,7 +20,16 @@ If the IP traces are incomplete on Samsung devices, try changing this setting:
 1. On the `DIAG CONTROL` menu, tap on `[2] DM TRACE ITEM SEL`
 1. You will see one or more `INTERFACE`. If either `TCP DUMP` or `IMS DUMP MODE` is disabled, tap then to turn on.
 
-Starting from Galaxy S26, the SilentLog should be enabled at least once to get the DM port enabled. Calculate the OTP on this webpage: https://ss-otp.pages.dev/ (UI is in Chinese, just use translator. Everything is calculated within the browser.)
+Starting from Galaxy S26, the SilentLog should be enabled at least once to get the DM port enabled. Try following this instructions to enable SilentLog once, then the DM port will be enabled.
+
+1. Open the dialer and type "*#9900#".
+1. Select one of "Silent Log", "Silent Log after boot", "Silent Log Based on Event" from the menu item.
+1. It will ask a prompt to enter the OTP value. Calculate the OTP on this webpage: https://ss-otp.pages.dev/ (UI is in Chinese, just use translator. Everything is calculated within the browser.)
+1. Upon a successful execution, it will give 6 digit numbers. Put the number in the OTP dialog.
+1. When the OTP authentication is successful, close the SysDump menu and run SCAT.
+1. OTP is time sensitive. Be quick on completing the steps if the authentication has been failed.
+
+It is **not** recommended to root the Samsung's Exynos-based devices to get the working DM port. Depending on the how the device was rooted, DM port access may be available.
 
 ## Tested Devices
 Following devices are tested by the authors and contributors:
